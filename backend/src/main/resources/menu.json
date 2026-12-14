@@ -1,0 +1,277 @@
+{
+  "productos": [
+    {
+      "id": "clasica",
+      "nombre": "Clásica",
+      "precio": 27000,
+      "ingredientes": [
+        "Carne nacional de 180 g al carbón",
+        "Queso americano",
+        "Queso mozzarella",
+        "Cebolla caramelizada en salsa BBQ",
+        "Vegetales frescos",
+        "Pan original sellado en plancha"
+      ],
+      "foto": "clasica",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "fit",
+      "nombre": "Clásica Fit",
+      "precio": 27000,
+      "ingredientes": [
+        "Carne nacional de 180 g al carbón",
+        "Queso americano",
+        "Queso mozzarella",
+        "Cebolla caramelizada en salsa BBQ",
+        "Vegetales frescos",
+        "Cogollo europeo orgánico"
+      ],
+      "foto": "fit",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "doble",
+      "nombre": "Doble",
+      "precio": 38000,
+      "ingredientes": [
+        "2 carnes nacionales de 180 g al carbón",
+        "Queso americano",
+        "Queso mozzarella",
+        "Cebolla caramelizada en salsa BBQ",
+        "Vegetales frescos",
+        "Pan original sellado en plancha"
+      ],
+      "foto": "doble",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "veggie",
+      "nombre": "Veggie Burger",
+      "precio": 27000,
+      "ingredientes": [
+        "Croqueta de arveja de 180 g",
+        "Queso americano",
+        "Queso mozzarella",
+        "Cebolla caramelizada en salsa BBQ",
+        "Vegetales frescos",
+        "Pan original sellado en plancha"
+      ],
+      "foto": "veggie",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "gloria",
+      "nombre": "La Gloria Inmarcesible",
+      "precio": 42000,
+      "ingredientes": [
+        "Carne nacional de 180 g al carbón",
+        "Queso americano",
+        "Panceta ahumada",
+        "Queso crema",
+        "Pepinillos agridulces",
+        "Salsa Emmy",
+        "Almendras garrapiñadas",
+        "Pan original sellado en plancha"
+      ],
+      "foto": "gloria",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "fantastic",
+      "nombre": "Fantastic",
+      "precio": 37000,
+      "ingredientes": [
+        "Carne nacional de 180 g al carbón",
+        "Queso americano",
+        "Mermelada de tocineta",
+        "Queso crema",
+        "Pepinillos agridulces",
+        "Pan original sellado en plancha"
+      ],
+      "foto": "fantastic",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "trio",
+      "nombre": "Clásica + pollo desmechado + tocineta",
+      "precio": 45000,
+      "ingredientes": [
+        "Carne nacional de 180 g al carbón",
+        "Queso americano",
+        "Queso mozzarella",
+        "Cebolla caramelizada en salsa BBQ",
+        "Vegetales frescos",
+        "Pan original sellado en plancha",
+        "Pollo desmechado",
+        "Tocineta"
+      ],
+      "foto": "trio",
+      "categoria": "Hamburguesas",
+      "sabores": []
+    },
+    {
+      "id": "papas",
+      "nombre": "Porción de papas",
+      "precio": 15000,
+      "ingredientes": [
+        "Papas fritas"
+      ],
+      "foto": "",
+      "categoria": "Papas",
+      "sabores": []
+    },
+    {
+      "id": "soda",
+      "nombre": "Soda frutal",
+      "precio": 17000,
+      "ingredientes": [
+        "Almíbar de frutas frescas",
+        "Soda Bretaña"
+      ],
+      "foto": "soda",
+      "categoria": "Bebidas",
+      "sabores": [
+        "Frutos rojos",
+        "Frutos amarillos",
+        "Frutos verdes"
+      ]
+    },
+    {
+      "id": "limon",
+      "nombre": "Limonada",
+      "precio": 17000,
+      "ingredientes": [],
+      "foto": "limon",
+      "categoria": "Bebidas",
+      "sabores": [
+        "Coco",
+        "Cerezada",
+        "Hierbabuena"
+      ]
+    },
+    {
+      "id": "granizada",
+      "nombre": "Granizada",
+      "precio": 15000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": [
+        "Maracuyá",
+        "Naranja",
+        "Patilla",
+        "Mandarina",
+        "Fresa"
+      ]
+    },
+    {
+      "id": "te",
+      "nombre": "Té Hatsu",
+      "precio": 9000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": []
+    },
+    {
+      "id": "michelada",
+      "nombre": "Michelada",
+      "precio": 4000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": []
+    },
+    {
+      "id": "bretana",
+      "nombre": "Soda Bretaña",
+      "precio": 7000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": []
+    },
+    {
+      "id": "zumo",
+      "nombre": "Zumo de limón",
+      "precio": 4000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": []
+    },
+    {
+      "id": "agua",
+      "nombre": "Agua Hatsu 400 ml",
+      "precio": 7000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": []
+    },
+    {
+      "id": "postobon",
+      "nombre": "Postobón PET 400 ml",
+      "precio": 7000,
+      "ingredientes": [],
+      "foto": "",
+      "categoria": "Bebidas",
+      "sabores": []
+    },
+    {
+      "id": "premium",
+      "nombre": "Cerveza premium",
+      "precio": 13000,
+      "ingredientes": [],
+      "foto": "cerveza",
+      "categoria": "Bebidas",
+      "sabores": [
+        "Corona",
+        "Heineken",
+        "Stella Artois",
+        "Club Colombia",
+        "BBC"
+      ]
+    },
+    {
+      "id": "nacional",
+      "nombre": "Cerveza nacional",
+      "precio": 9000,
+      "ingredientes": [],
+      "foto": "cerveza",
+      "categoria": "Bebidas",
+      "sabores": [
+        "Poker",
+        "Águila",
+        "Light"
+      ]
+    }
+  ],
+  "adicionales": {
+    "Tocineta": 6000,
+    "Mermelada de tocineta": 11000,
+    "Chorizo en panela": 8000,
+    "Aros de cebolla crocantes hechos a minuta": 8000,
+    "Huevo frito": 3000,
+    "Pollo desmechado en tártara": 13000,
+    "Pechuga apanada": 13000,
+    "Pechuga asada": 13000,
+    "Pepinillos agridulces": 6000,
+    "Piña asada": 6000,
+    "Jalapeños": 6000,
+    "Queso Philadelphia": 9000,
+    "Aguacate": 6000,
+    "Maduro frito": 6000,
+    "Queso costeño frito": 8000,
+    "Carne al Josper 180 g": 13000,
+    "Enchula tus papas": 10000
+  },
+  "domicilio": 5000
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlorIA Order · La Gloriosa Bucaramanga</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav>
+<img class="logo" src="img/logo.webp" alt="La Gloriosa">
+<span class="ubicacion">◎ &nbsp; Bucaramanga</span>
+<button class="simple" onclick="seguimiento()">Mi pedido</button>
+<button class="amarillo" onclick="verCarrito()"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 018 0v4"/></svg> Carrito <b id="contador">0</b></button>
+</nav></header>
+<main>
+<section class="hero">
+<img src="img/gloria.webp" alt="La Gloria Inmarcesible">
+<div><small>★ &nbsp; BURGER MASTER 2025 &nbsp; ★</small>
+<h1>La Gloria<br><em>Inmarcesible</em></h1>
+<button class="amarillo" onclick="personalizar('gloria')">Pídela por $42.000 &nbsp; +</button></div>
+</section>
+<section class="titulo"><h2>Nuestro menú</h2><span>Las hamburguesas incluyen papas fritas</span></section>
+<div id="filtros"></div>
+<section id="productos"></section>
+<footer>GlorIA Order · Demo en Bucaramanga <button onclick="ayuda()">Atención humana</button> <a href="admin.html">Administración</a></footer>
+</main>
+<button id="chat" onclick="asistente()">✦ &nbsp; Pregúntale a GlorIA</button>
+<dialog id="ventana"></dialog>
+<script src="comun.js"></script>
+<script src="app.js"></script>
+<script src="asistente.js"></script>
+</body></html>
