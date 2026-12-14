@@ -6,7 +6,9 @@ function asistente() {
         e.preventDefault()
         let salida = $('respuesta')
         let texto = $('texto').value
-        salida.textContent = 'Consultando…'
+        let boton = e.currentTarget.querySelector('button')
+        boton.disabled = true
+        salida.textContent = 'Consultando a Gemini… Si está ocupado, volveré a intentar.'
         try {
             let r = await pedir('/asistente','POST',{texto})
             if (r.modo) r = simular(texto,r.modo)
@@ -19,26 +21,35 @@ function asistente() {
                 carrito.push(...r.items)
                 verCarrito()
             }
-        } catch { salida.textContent = 'No pude consultar la carta. Intenta otra vez.' }
+        } catch {
+            salida.textContent = 'No pude consultar la carta. Intenta otra vez.'
+        } finally {
+            boton.disabled = false
+        }
     }
 }
 
 function simular(texto,modo) {
     let normal = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     let t = normal(texto).replace(/[.,](?=\d{3})/g,'')
-    let monto = t.match(/(\d+)\s*(mil|k|pesos)?/)
-    let limite = monto && Number(monto[1]) >= 20 ? Number(monto[1]) : Infinity
-    if (limite < 1000) limite *= 1000
-    let burgers = menu.productos.filter(p => p.categoria === 'Hamburguesas')
-    let p = burgers.find(p => t.includes(p.id) && p.id !== 'clasica')
-    if (!p && /veget|sin carne/.test(t)) p = producto('veggie')
-    if (!p && /tocineta/.test(t) && !t.includes('clasica')) p = producto('fantastic')
-    p = p || producto('clasica')
-    let cantidad = Number(t.match(/\b([1-9])\s+(?:hamburguesas?|clasicas?|dobles?|veggie|fit|fantastic)/)?.[1] || 1)
-    let sin = p.ingredientes.filter(i => t.includes('sin '+normal(i).split(' ')[0]))
-    let extras = Object.keys(menu.adicionales).filter(i => t.includes('con '+normal(i).split(' ')[0]))
-    let item = {id:p.id,cantidad,sin,extras,sabor:''}
     let mensaje = 'Modo local ('+modo+'). '
-    if (precio(item)>limite) return {mensaje:mensaje+'Esta opción supera tu presupuesto. Las hamburguesas empiezan en $27.000.',items:[]}
-    return {mensaje:mensaje+'Sugerencia básica. Revisa los ingredientes antes de agregar.',items:[item]}
+    let manual = {mensaje:mensaje+'Para evitar mezclar preferencias, pide una hamburguesa a la vez o personaliza desde el menú.', items:[]}
+    // Solo sugerimos combinaciones simples que podamos interpretar completas.
+    let monto = t.match(/\b(\d+)\s*(mil|k|pesos|cop)\b/)
+    let limite = monto ? Number(monto[1]) : Infinity
+    if (monto && ['mil','k'].includes(monto[2])) limite *= 1000
+    if (monto) t = t.replace(monto[0], '')
+    t = t.replace(/\b(quiero|una|la|hamburguesa|tengo|para|de|por|con presupuesto|pesos|cop)\b/g,' ')
+         .replace(/[¿?.,$]/g,' ').replace(/\s+/g,' ').trim()
+    let pedido = t.match(/^(clasica fit|clasica|doble|veggie(?: burger)?|vegetariana|fantastic|fit|gloria|trio)(?: sin cebolla)?(?: con (huevo(?: frito)?|tocineta))?$/)
+    if (!pedido) return manual
+    let id = pedido[1].startsWith('veg') ? 'veggie' : pedido[1].replace('clasica fit','fit')
+    let p = producto(id)
+    if (id==='veggie' && pedido[2]==='tocineta') return manual
+    let sin = t.includes('sin cebolla') ? p.ingredientes.filter(i => normal(i).startsWith('cebolla')) : []
+    if (t.includes('sin cebolla') && !sin.length) return manual
+    let extras = pedido[2] ? [pedido[2]==='tocineta' ? 'Tocineta' : 'Huevo frito'] : []
+    let item = {id,cantidad:1,sin,extras,sabor:''}
+    if (precio(item)>limite) return {mensaje:mensaje+'Esta opción supera tu presupuesto.',items:[]}
+    return {mensaje:mensaje+'Revisa los ingredientes antes de agregar.',items:[item]}
 }
